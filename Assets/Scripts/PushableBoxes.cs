@@ -13,7 +13,11 @@ public class PushableBoxes : MonoBehaviour
     {
         startPosition = transform.position;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
-        OnReset += ResetBlock; 
+    }
+    
+    void OnEnable() 
+    {
+        OnReset += ResetBlock;
     }
 
     void OnDisable()

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - CinemachineTarget
   - Phantom
+  - Block
   layers:
   - Default
   - TransparentFX

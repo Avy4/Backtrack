@@ -23,7 +23,7 @@ public class Button : MonoBehaviour
     {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
-            SetVals(true);
+            SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
         }
     }
@@ -32,7 +32,7 @@ public class Button : MonoBehaviour
     {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
-            SetVals(false);
+            SetVals(objectBeginsActive);
             StartCoroutine("ButtonAnimate");
         }
     }

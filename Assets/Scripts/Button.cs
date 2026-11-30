@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 public class Button : MonoBehaviour
@@ -23,6 +24,7 @@ public class Button : MonoBehaviour
     {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
+            isPressed = true;
             SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
         }
@@ -32,6 +34,7 @@ public class Button : MonoBehaviour
     {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
+            isPressed = false;
             SetVals(objectBeginsActive);
             StartCoroutine("ButtonAnimate");
         }
@@ -39,9 +42,8 @@ public class Button : MonoBehaviour
 
     void SetVals(bool val)
     {
-        isPressed = val;
         if (matchedObject != null)
-        {
+        {   
             matchedObject.SetActive(val);
         }
     }

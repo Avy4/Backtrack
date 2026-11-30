@@ -94,7 +94,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1638249462266417247}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.049631897, y: -0.4995855, z: -0.02868621, w: 0.86436576}
+  m_LocalRotation: {x: -0.049618553, y: -0.49960998, z: -0.028680341, w: 0.8643526}
   m_LocalPosition: {x: 4.765231, y: -0.6334613, z: -2.7448642}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDeoccluder
   CollideAgainst:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 65
   IgnoreTag: Player
   TransparentLayers:
     serializedVersion: 2
@@ -789,11 +789,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7b274cb849a5e8b4e8a26e6c26bc0dbe, type: 2}
     - target: {fileID: 194891366056384606, guid: 1151acd758b4d5746898e6e123c697f9, type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].time
-      value: 0.086429596
+      value: 0.09565735
       objectReference: {fileID: 0}
     - target: {fileID: 194891366056384606, guid: 1151acd758b4d5746898e6e123c697f9, type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.031372868
+      value: 0.032312393
       objectReference: {fileID: 0}
     - target: {fileID: 1160594591762416475, guid: 1151acd758b4d5746898e6e123c697f9, type: 3}
       propertyPath: m_Name

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1192894896670663599}
   - component: {fileID: 3343124672905527340}
   - component: {fileID: 617815608897602979}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 8153950177743857066}
   - component: {fileID: 6402972277442482789}
   - component: {fileID: 1408883050985322181}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 7164078589482134396}
   - component: {fileID: 5783959253459953225}
   - component: {fileID: 7339610879719003513}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348,7 +348,7 @@ GameObject:
   - component: {fileID: 2287182506218780678}
   - component: {fileID: 1956355617212545116}
   - component: {fileID: 6928358146387625292}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -457,7 +457,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 512721570661369509}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LevelBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -605,7 +605,7 @@ GameObject:
   - component: {fileID: 3377870213470744905}
   - component: {fileID: 5354914609036257782}
   - component: {fileID: 627467501194731448}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -717,7 +717,7 @@ GameObject:
   - component: {fileID: 1915893111687696108}
   - component: {fileID: 91031451117681453}
   - component: {fileID: 8470177338980538650}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -939,7 +939,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4570475129932246663}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOffBounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1353,7 +1353,7 @@ GameObject:
   - component: {fileID: 4807921138290362367}
   - component: {fileID: 6195860266926409723}
   - component: {fileID: 8899029812521998488}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1465,7 +1465,7 @@ GameObject:
   - component: {fileID: 838930144967837781}
   - component: {fileID: 9007537268715067255}
   - component: {fileID: 3027181991044361870}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SquareOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}

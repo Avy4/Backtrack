@@ -12,7 +12,9 @@ public class RecordPhantom : MonoBehaviour
     [SerializeField] int maxPhantoms = 1;
 
     #region Capture Variables
-    [SerializeField] float minimumCaptureTime = 3f;
+    // Put in place to make sure that a clone isn't made accidentally on stage start
+    // One scenario is when the player dies to a spike but the user tries to hit q around the same time
+    [SerializeField] float minimumCaptureTime = 1f;
     private PhantomManager phantomManager;
     // ~Every 3 fixed update cycles
     private const float captureInterval = 0.06f;
@@ -73,6 +75,7 @@ public class RecordPhantom : MonoBehaviour
     {
         // Resetting with Q and Dying have the same functionality
         // Less reuse of code, and removes uneeded connections
+        // Debug.Log(minimumCaptureTime / captureInterval);
         if (lineRenderer.positionCount > (minimumCaptureTime / captureInterval))
         {
             playerDeath.Die();
@@ -116,7 +119,12 @@ public class RecordPhantom : MonoBehaviour
     {
         lineRenderer.positionCount = 0;
         SetLineRenderPosition();
-        shouldCapture = true;
+
+        // Don't start capturing again unless player is under the max # of phantoms
+        if (phantomManager.CanAddPhantoms())
+        {
+            shouldCapture = true;
+        }
 
         // Reset the captureInterval so we don't get a quick capture in the next iteration
         currentCaptureInterval = captureInterval;

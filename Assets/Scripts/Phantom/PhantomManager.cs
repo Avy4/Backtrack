@@ -39,4 +39,10 @@ public class PhantomManager
             }
         }
     }
+
+    // Checked in record phantom to see if new phantoms can be added or not
+    public bool CanAddPhantoms()
+    {
+        return phantoms.Count < maxPhantoms;
+    }
 }

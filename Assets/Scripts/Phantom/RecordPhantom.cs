@@ -81,30 +81,36 @@ public class RecordPhantom : MonoBehaviour
             playerDeath.Die();
         }
     }
-    public void CreatePhantom()
+    public bool CreatePhantom()
     {
-        shouldCapture = false;
-
-        // Capture an extra position just in case
-        if (currentCaptureInterval <= captureInterval / 2)
+        if (shouldCapture)
         {
-            SetLineRenderPosition();
+            shouldCapture = false;
+
+            // Capture an extra position just in case
+            if (currentCaptureInterval <= captureInterval / 2)
+            {
+                SetLineRenderPosition();
+            }
+
+            // Instantiates a new Phantom
+            GameObject newPhantom = Instantiate(phantom);
+            LineRenderer newPhantomLineRender = newPhantom.GetComponent<LineRenderer>();
+
+            // Sets its LineRenderer to match the currently copied path
+            Vector3[] tempArray = new Vector3[lineRenderer.positionCount];
+            lineRenderer.GetPositions(tempArray);
+
+            newPhantomLineRender.positionCount = lineRenderer.positionCount;
+            newPhantomLineRender.SetPositions(tempArray);
+
+            phantomManager.AddPhantom(newPhantom);
+            phantomManager.ResetPhantoms();
+
+            return true;            
         }
 
-        // Instantiates a new Phantom
-        GameObject newPhantom = Instantiate(phantom);
-        LineRenderer newPhantomLineRender = newPhantom.GetComponent<LineRenderer>();
-
-        // Sets its LineRenderer to match the currently copied path
-        Vector3[] tempArray = new Vector3[lineRenderer.positionCount];
-        lineRenderer.GetPositions(tempArray);
-
-        newPhantomLineRender.positionCount = lineRenderer.positionCount;
-        newPhantomLineRender.SetPositions(tempArray);
-
-        phantomManager.AddPhantom(newPhantom);
-        phantomManager.ResetPhantoms();
-
+        return false;
     }
 
     // Creates a new captured position in the LineRenderer

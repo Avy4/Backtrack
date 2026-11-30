@@ -9,16 +9,22 @@ public class PlayerDeath : Death
     // Player also needs to be reset, but create phantom takes care of that
     public override void Die()
     {   
-        recordPhantom.CreatePhantom();
-        // Debug.Log("Create Phantom (Die)");
-        playerMovement.ResetPlayer();
-        // Debug.Log("Reset Player (Die)");
+        if (recordPhantom.CreatePhantom())
+        {
+            // Debug.Log("Create Phantom (Die)");
+            playerMovement.ResetPlayer();
+            // Debug.Log("Reset Player (Die)");
 
-        // Fresh Line Renderer
-        // We want to only reset the line renderer (and start reading position again after resetting pos)
-        recordPhantom.ResetLineRenderer();
-        // Debug.Log("Reset LineRenderer (Die)");
+            // Fresh Line Renderer
+            // We want to only reset the line renderer (and start reading position again after resetting pos)
+            recordPhantom.ResetLineRenderer();
+            // Debug.Log("Reset LineRenderer (Die)");
 
-        PushableBoxes.AlertResetBlock();
+            PushableBoxes.AlertResetBlock();
+        }
+        else
+        {
+            // Restart Level
+        }
     }
 }

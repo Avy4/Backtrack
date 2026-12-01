@@ -8,20 +8,14 @@ public class PushableBoxes : MonoBehaviour
     public static event Action OnReset;
     [SerializeField] Rigidbody rb;
     private Vector3 startPosition;
-
-
-    void Start()
+    void Awake()
     {
         startPosition = transform.position;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
-    }
-    
-    void OnEnable() 
-    {
         OnReset += ResetBlock;
-    }
+    } 
 
-    void OnDisable()
+    void OnDestroy()
     {
         OnReset -= ResetBlock;
     }
@@ -37,6 +31,7 @@ public class PushableBoxes : MonoBehaviour
 
     void ResetBlock()
     {
-        rb.position = startPosition;
+        rb.position = startPosition; 
+        transform.position = startPosition;
     }
 }

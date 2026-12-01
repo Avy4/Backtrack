@@ -19,7 +19,7 @@ public class PlayerAnimator : MonoBehaviour
     private InputActionMap actionMap;
     private InputAction proneAction;
 
-    // unused, never made into a mechanic.
+    // unused, never made into a mechanic
     private bool isProne = false;
 
     // Animator parameter hashes
@@ -71,10 +71,9 @@ public class PlayerAnimator : MonoBehaviour
 
     void UpdateAirAnimation()
     {
-        if (playerMovement == null)
-            return;
-
-        bool grounded = playerMovement.IsGrounded;
+        bool grounded = true;
+        if (playerMovement != null)
+            grounded = playerMovement.IsGrounded;
 
         float verticalVelocity = rb.linearVelocity.y;
 

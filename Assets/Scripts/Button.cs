@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ public class Button : MonoBehaviour
     private Vector3 startingPosition;
     private Vector3 endingPositionOffset = new Vector3(0, -.1f, 0);
     private bool isPressed = false;
+    private Collider pressingObject;
     void Start()
     {
         if (matchedObject != null)
@@ -20,11 +22,23 @@ public class Button : MonoBehaviour
         startingPosition = transform.position;
     }
 
+    void Update() 
+    {
+        if (pressingObject != null)
+        {
+            if (!pressingObject.gameObject.activeInHierarchy)
+            {
+                Exit(pressingObject);
+            }               
+        }
+
+    }
     void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
             isPressed = true;
+            pressingObject = other;
             SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
         }
@@ -32,12 +46,18 @@ public class Button : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
+        Exit(other);
+    }
+
+    void Exit(Collider other)
+    {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
             isPressed = false;
+            pressingObject = null;
             SetVals(objectBeginsActive);
             StartCoroutine("ButtonAnimate");
-        }
+        } 
     }
 
     void SetVals(bool val)

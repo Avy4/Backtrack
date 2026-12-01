@@ -8,10 +8,17 @@ public class Button : MonoBehaviour
 {
     [SerializeField] GameObject matchedObject;
     [SerializeField] bool objectBeginsActive = false;
+
+    // Button Press Animation Speed
     private float speed = .5f;
+
+    // Positions for start, end
     private Vector3 startingPosition;
     private Vector3 endingPositionOffset = new Vector3(0, -.1f, 0);
+
     private bool isPressed = false;
+
+    // Running Set, needed in the case multiple GameObjects are pressing down the button 
     private HashSet<Collider> pressingObjects;
     void Start()
     {

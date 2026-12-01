@@ -16,10 +16,10 @@ public class PhantomManager
     {
         phantoms.Add(newPhantom);
 
-        if (phantoms.Count > maxPhantoms)
-        {
-            Debug.Log("You have more phantoms than the max phantom count!");
-        }
+        // if (phantoms.Count > maxPhantoms)
+        // {
+        //     Debug.Log("You have more phantoms than the max phantom count!");
+        // }
     }
     public void ResetPhantoms()
     {

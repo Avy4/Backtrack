@@ -89,13 +89,16 @@ public class CapstandTurn : MonoBehaviour
             return;
         }
 
+        /*
         Vector2 movementInput = input.movementInput;
+
         float inputAmount = Mathf.Max(
             Mathf.Abs(movementInput.x), Mathf.Abs(movementInput.y));
         if (inputAmount <= 0f)
         {
             return;
         }
+        
 
         int playerId = input.gameObject.GetInstanceID();
         if (playerRotationFrames.TryGetValue(playerId, out int lastFrame) &&
@@ -120,5 +123,6 @@ public class CapstandTurn : MonoBehaviour
 
         rotatingAssembly.Rotate(Vector3.up, rotation, Space.World);
         rotationProgress += rotation;
+        */
     }
 }

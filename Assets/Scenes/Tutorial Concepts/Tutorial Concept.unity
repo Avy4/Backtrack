@@ -406,6 +406,11 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!4 &321861632 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8830653952337194856, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+  m_PrefabInstance: {fileID: 1326917594}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &336810852
 GameObject:
   m_ObjectHideFlags: 0
@@ -1315,6 +1320,14 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: 0.01
       objectReference: {fileID: 0}
+    - target: {fileID: 2964431693579634040, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+      propertyPath: orientation
+      value: 
+      objectReference: {fileID: 1592785505}
+    - target: {fileID: 3206400106167289908, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3859238853818378901, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.343832
@@ -1347,6 +1360,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character Parent
       objectReference: {fileID: 0}
+    - target: {fileID: 5375944669488139096, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+      propertyPath: orientation
+      value: 
+      objectReference: {fileID: 1592785505}
+    - target: {fileID: 5560723214372484237, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+      propertyPath: playerModel
+      value: 
+      objectReference: {fileID: 321861632}
     - target: {fileID: 6068989915203493700, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -1402,6 +1423,10 @@ PrefabInstance:
     - target: {fileID: 6068989915203493700, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198548408622216658, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+      propertyPath: m_Name
+      value: PlayerModel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1647,6 +1672,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 336810853}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1592785505 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9130826918885544142, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+  m_PrefabInstance: {fileID: 1326917594}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1620700751
 GameObject:
   m_ObjectHideFlags: 0

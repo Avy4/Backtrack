@@ -19,6 +19,7 @@ public class PlayerAnimator : MonoBehaviour
     private InputActionMap actionMap;
     private InputAction proneAction;
 
+    // unused, never made into a mechanic.
     private bool isProne = false;
 
     // Animator parameter hashes

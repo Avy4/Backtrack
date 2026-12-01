@@ -26,7 +26,7 @@ public class Button : MonoBehaviour
     {
         if (pressingObject != null)
         {
-            if (!pressingObject.gameObject.activeInHierarchy)
+            if (!pressingObject.enabled || !pressingObject.gameObject.activeInHierarchy)
             {
                 Exit(pressingObject);
             }               

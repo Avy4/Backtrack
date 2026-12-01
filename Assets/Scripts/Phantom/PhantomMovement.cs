@@ -12,6 +12,7 @@ public class PhantomMovement : MonoBehaviour
 {
     // Editor Vars
     public float phantomSpeed = 6f;
+    public float captureTime = 0.06f;
 
     #region Phantom Vars
     private LineRenderer phantomLineRenderer;
@@ -24,6 +25,7 @@ public class PhantomMovement : MonoBehaviour
     private Vector3[] phantomPositions;
     private int currentPositionIdx;
     private Vector3 currentDestination;
+    private float currentTime = 0.0f;
     #endregion
 
     private bool isSetup = false;
@@ -37,10 +39,13 @@ public class PhantomMovement : MonoBehaviour
 
         // Removes the jitteriness from the RigidBody
         phantomBody.interpolation = RigidbodyInterpolation.Interpolate;
+
+        currentTime = captureTime;
     }
 
     void FixedUpdate()
-    {
+    {   
+        currentTime -= Time.fixedDeltaTime;
         // Interpolate new position from current position and destination
         Vector3 newPos = Vector3.MoveTowards(phantomBody.position, currentDestination, phantomSpeed * Time.fixedDeltaTime);
 
@@ -48,7 +53,7 @@ public class PhantomMovement : MonoBehaviour
         phantomBody.MovePosition(newPos);
 
         // ClosenessCheck ensures you stay on the path
-        if (ClosenessCheck())
+        if (ClosenessCheck() && currentTime <= 0)
         {
             // Bounds Check
             if (currentPositionIdx + 1 < phantomPositions.Length)
@@ -56,6 +61,7 @@ public class PhantomMovement : MonoBehaviour
                 // Iterate
                 currentPositionIdx += 1;
                 currentDestination = phantomPositions[currentPositionIdx];
+                currentTime = captureTime;
             }
         }
     }
@@ -100,6 +106,8 @@ public class PhantomMovement : MonoBehaviour
         // Idx iterate, set new destination
         currentPositionIdx++;
         currentDestination = phantomPositions[currentPositionIdx]; 
+
+        currentTime = captureTime;
     }
 
     // When all the GameObjects return to the start position at the same time they collide and can shoot up

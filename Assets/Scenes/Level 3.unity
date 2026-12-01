@@ -537,11 +537,12 @@ Transform:
   - {fileID: 1035858514}
   - {fileID: 710785285}
   - {fileID: 1548025852}
-  - {fileID: 383052774}
-  - {fileID: 855087384}
-  - {fileID: 1628789944}
   - {fileID: 765591290}
+  - {fileID: 383052774}
   - {fileID: 2064806444}
+  - {fileID: 855087384}
+  - {fileID: 1251301164}
+  - {fileID: 1628789944}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &383052773
@@ -1388,7 +1389,7 @@ Transform:
   m_LocalScale: {x: 10, y: 10, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 196010819}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 180}
 --- !u!65 &1251301165
 BoxCollider:
@@ -1680,7 +1681,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 91ed1f4a56980be4389bd49c8200456f, type: 2}
+  - {fileID: 2100000, guid: ecfd11dfc5f82774cbe72a0929c3a6a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1870,4 +1871,3 @@ SceneRoots:
   - {fileID: 1362870775}
   - {fileID: 625095822}
   - {fileID: 196010819}
-  - {fileID: 1251301164}

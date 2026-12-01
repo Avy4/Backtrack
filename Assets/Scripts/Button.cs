@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ public class Button : MonoBehaviour
     private Vector3 startingPosition;
     private Vector3 endingPositionOffset = new Vector3(0, -.1f, 0);
     private bool isPressed = false;
-    private Collider pressingObject;
+    private HashSet<Collider> pressingObjects;
     void Start()
     {
         if (matchedObject != null)
@@ -19,17 +20,21 @@ public class Button : MonoBehaviour
             matchedObject.SetActive(objectBeginsActive);
         }
 
+        pressingObjects = new HashSet<Collider>();
         startingPosition = transform.position;
     }
 
     void Update() 
     {
-        if (pressingObject != null)
+        if (pressingObjects != null && pressingObjects.Count != 0)
         {
-            if (!pressingObject.enabled || !pressingObject.gameObject.activeInHierarchy)
+            foreach (Collider c in pressingObjects.ToArray())
             {
-                Exit(pressingObject);
-            }               
+                if (!c.enabled || !c.gameObject.activeInHierarchy)
+                {
+                    Exit(c);
+                }   
+            }            
         }
 
     }
@@ -38,7 +43,7 @@ public class Button : MonoBehaviour
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
             isPressed = true;
-            pressingObject = other;
+            pressingObjects.Add(other);
             SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
         }
@@ -53,10 +58,14 @@ public class Button : MonoBehaviour
     {
         if (other.tag == "Player" || other.tag == "Phantom" || other.tag == "Block")
         {
-            isPressed = false;
-            pressingObject = null;
-            SetVals(objectBeginsActive);
-            StartCoroutine("ButtonAnimate");
+            pressingObjects.Remove(other);
+
+            if (pressingObjects.Count == 0)
+            {
+                isPressed = false;
+                SetVals(objectBeginsActive);
+                StartCoroutine("ButtonAnimate");
+            }
         } 
     }
 

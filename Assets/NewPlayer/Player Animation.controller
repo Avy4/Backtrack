@@ -57,7 +57,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Armature|Walk Action
-  m_Speed: 1
+  m_Speed: 0.27
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 7700000000000000012}
@@ -72,7 +72,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -6256866480118444758, guid: 90decee82b9659d7f8c9c3b028687085, type: 3}
+  m_Motion: {fileID: -1803976989739477343, guid: 53c7394c1fb7d95a395d8f2f922bb7a0, type: 3}
   m_Tag: 
   m_SpeedParameter: Speed
   m_MirrorParameter: 

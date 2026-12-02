@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEngine;
 
 public class Button : MonoBehaviour
 {
     [SerializeField] GameObject matchedObject;
+    [SerializeField] AudioSource audioSource;
+
+    // When you play one shot, the audio clip is layered which is why we have a ref here so we can use playoneshot
+    [SerializeField] AudioClip buttonClickAudioClip;
     [SerializeField] bool objectBeginsActive = false;
 
     // Button Press Animation Speed
@@ -22,6 +25,7 @@ public class Button : MonoBehaviour
     private HashSet<Collider> pressingObjects;
     void Start()
     {
+        // Makes sure you set something in matchedObject
         if (matchedObject != null)
         {
             matchedObject.SetActive(objectBeginsActive);
@@ -33,10 +37,14 @@ public class Button : MonoBehaviour
 
     void Update() 
     {
+        // Only checks if anything is actually pressing (and pressingObjects isn't null but it shouldn't ever be null)
         if (pressingObjects != null && pressingObjects.Count != 0)
         {
+            // Make ToArray because we want a static reference to the stuff in the set
+            // If you add to the set while its getting iterated upon it throws an error
             foreach (Collider c in pressingObjects.ToArray())
             {
+                // Checks if either the collider is disabled or the whole gameobject is disabled
                 if (!c.enabled || !c.gameObject.activeInHierarchy)
                 {
                     Exit(c);
@@ -53,6 +61,9 @@ public class Button : MonoBehaviour
             pressingObjects.Add(other);
             SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
+
+            // Plays button click noise
+            audioSource.PlayOneShot(buttonClickAudioClip);
         }
     }
 
@@ -72,6 +83,9 @@ public class Button : MonoBehaviour
                 isPressed = false;
                 SetVals(objectBeginsActive);
                 StartCoroutine("ButtonAnimate");
+
+                // Plays button click noise
+                audioSource.PlayOneShot(audioClip);
             }
         } 
     }
@@ -87,9 +101,11 @@ public class Button : MonoBehaviour
     IEnumerator ButtonAnimate()
     {
         if (isPressed)
-        {
+        {   
+            // In a while so it happens over multiple frames, we want it to continue till the position is reached
             while (transform.position != startingPosition + endingPositionOffset)
             {
+                // Moves the button part down
                 transform.position = Vector3.MoveTowards(transform.position,
                       startingPosition + endingPositionOffset,
                       speed * Time.deltaTime);
@@ -98,7 +114,8 @@ public class Button : MonoBehaviour
             }
         }
         else
-        {
+        {   
+            // Same idea as the first conditional but this raises the button back up
             while (transform.position != startingPosition)
             {
                 transform.position = Vector3.MoveTowards(transform.position,

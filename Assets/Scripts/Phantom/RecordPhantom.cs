@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class RecordPhantom : MonoBehaviour
-{
+{   
     [SerializeField] GameObject phantom;
     // Do NOT confuse this LineRenderer with the one on the phantom
     // This LineRenderer copies the path of the player, the current path
@@ -10,6 +10,9 @@ public class RecordPhantom : MonoBehaviour
     [SerializeField] LineRenderer lineRenderer;
     [SerializeField] PlayerDeath playerDeath;
     [SerializeField] int maxPhantoms = 1;
+    
+    // Plays at the point the phantom was recorded
+    [SerializeField] AudioClip rewindAudioClip;
 
     #region Capture Variables
     // Put in place to make sure that a clone isn't made accidentally on stage start
@@ -92,7 +95,7 @@ public class RecordPhantom : MonoBehaviour
             {
                 SetLineRenderPosition();
             }
-
+            
             // Instantiates a new Phantom
             GameObject newPhantom = Instantiate(phantom);
             LineRenderer newPhantomLineRender = newPhantom.GetComponent<LineRenderer>();
@@ -100,6 +103,8 @@ public class RecordPhantom : MonoBehaviour
             // Sets its LineRenderer to match the currently copied path
             Vector3[] tempArray = new Vector3[lineRenderer.positionCount];
             lineRenderer.GetPositions(tempArray);
+
+            AudioSource.PlayClipAtPoint(rewindAudioClip ,tempArray[lineRenderer.positionCount - 1]);
 
             newPhantomLineRender.positionCount = lineRenderer.positionCount;
             newPhantomLineRender.SetPositions(tempArray);

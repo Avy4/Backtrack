@@ -61,9 +61,7 @@ public class Button : MonoBehaviour
             pressingObjects.Add(other);
             SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
-
-            // Plays button click noise
-            audioSource.PlayOneShot(buttonClickAudioClip);
+            PlayClip();
         }
     }
 
@@ -71,6 +69,7 @@ public class Button : MonoBehaviour
     {
         Exit(other);
     }
+
 
     void Exit(Collider other)
     {
@@ -83,12 +82,7 @@ public class Button : MonoBehaviour
                 isPressed = false;
                 SetVals(objectBeginsActive);
                 StartCoroutine("ButtonAnimate");
-
-                // Plays button click noise
-                if (buttonClickAudioClip != null && audioSource != null)
-                {
-                    audioSource.PlayOneShot(buttonClickAudioClip);
-                }
+                PlayClip();
             }
         } 
     }
@@ -99,6 +93,15 @@ public class Button : MonoBehaviour
         {   
             matchedObject.SetActive(val);
         }
+    }
+
+    void PlayClip()
+    {
+        // Plays button click noise
+        if (buttonClickAudioClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(buttonClickAudioClip);
+        } 
     }
 
     IEnumerator ButtonAnimate()

@@ -104,7 +104,10 @@ public class RecordPhantom : MonoBehaviour
             Vector3[] tempArray = new Vector3[lineRenderer.positionCount];
             lineRenderer.GetPositions(tempArray);
 
-            AudioSource.PlayClipAtPoint(rewindAudioClip ,tempArray[lineRenderer.positionCount - 1]);
+            if (rewindAudioClip != null)
+            {
+                AudioSource.PlayClipAtPoint(rewindAudioClip ,tempArray[lineRenderer.positionCount - 1]);
+            }
 
             newPhantomLineRender.positionCount = lineRenderer.positionCount;
             newPhantomLineRender.SetPositions(tempArray);

@@ -85,7 +85,10 @@ public class Button : MonoBehaviour
                 StartCoroutine("ButtonAnimate");
 
                 // Plays button click noise
-                audioSource.PlayOneShot(audioClip);
+                if (buttonClickAudioClip != null && audioSource != null)
+                {
+                    audioSource.PlayOneShot(buttonClickAudioClip);
+                }
             }
         } 
     }

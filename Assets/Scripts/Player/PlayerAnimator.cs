@@ -10,8 +10,6 @@ public class PlayerAnimator : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
 
     [Header("Animation Settings")]
-    
-    // Unused variable
     [SerializeField] private float movementThreshold = 0.1f;
     [SerializeField] private float animationDampTime = 0.1f;
 
@@ -21,6 +19,7 @@ public class PlayerAnimator : MonoBehaviour
     private InputActionMap actionMap;
     private InputAction proneAction;
 
+    // unused, never made into a mechanic
     private bool isProne = false;
 
     // Animator parameter hashes
@@ -72,10 +71,9 @@ public class PlayerAnimator : MonoBehaviour
 
     void UpdateAirAnimation()
     {
-        if (playerMovement == null)
-            return;
-
-        bool grounded = playerMovement.isGrounded;
+        bool grounded = true;
+        if (playerMovement != null)
+            grounded = playerMovement.IsGrounded;
 
         float verticalVelocity = rb.linearVelocity.y;
 

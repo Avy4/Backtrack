@@ -955,6 +955,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 685475353149325592, guid: 8a505be61c06fc643ac0710f27b69d77, type: 3}
+      propertyPath: nextSceneName
+      value: Level 2
+      objectReference: {fileID: 0}
     - target: {fileID: 865086327326985119, guid: 8a505be61c06fc643ac0710f27b69d77, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10

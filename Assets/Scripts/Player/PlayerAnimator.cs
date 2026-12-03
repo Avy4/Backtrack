@@ -12,9 +12,6 @@ public class PlayerAnimator : MonoBehaviour
     [Header("Animation Settings")]
     [SerializeField] private float animationDampTime = 0.1f;
 
-    [Header("Prone")]
-    [SerializeField] private bool toggleProne = true;
-
     // Animator parameter hashes
     private readonly int speedHash = Animator.StringToHash("Speed");
     private readonly int groundedHash = Animator.StringToHash("IsGrounded");

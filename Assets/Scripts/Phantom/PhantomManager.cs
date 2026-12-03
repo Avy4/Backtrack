@@ -45,4 +45,8 @@ public class PhantomManager
     {
         return phantoms.Count < maxPhantoms;
     }
+
+    // UI Purposes -- Ryan Nguyen
+    public int numPhantoms() { return phantoms.Count; }
+    public int numMaxPhantoms() { return maxPhantoms; }
 }

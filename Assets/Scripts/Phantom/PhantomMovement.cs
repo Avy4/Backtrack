@@ -12,6 +12,7 @@ public class PhantomMovement : MonoBehaviour
 {
     // Editor Vars
     public float phantomSpeed = 6f;
+    public float turnSpeed = 10f;
     public float captureTime = 0.06f;
 
     #region Phantom Vars
@@ -29,6 +30,7 @@ public class PhantomMovement : MonoBehaviour
     #endregion
 
     private bool isSetup = false;
+    private Vector3 lastDir = Vector3.forward;
 
     void Awake()
     {
@@ -49,6 +51,14 @@ public class PhantomMovement : MonoBehaviour
         // Interpolate new position from current position and destination
         Vector3 newPos = Vector3.MoveTowards(phantomBody.position, currentDestination, phantomSpeed * Time.fixedDeltaTime);
 
+        Vector3 toDest = currentDestination - phantomBody.position;
+        toDest.y = 0f;
+
+        // make sure it doesn't jitter when getting close to end point
+        lastDir = toDest.sqrMagnitude > 0.0025f ? toDest : lastDir;
+
+        Quaternion targetRot = Quaternion.LookRotation(lastDir, Vector3.up);
+        phantomBody.MoveRotation(Quaternion.Lerp(phantomBody.rotation, targetRot, turnSpeed * Time.fixedDeltaTime));
         // Moves
         phantomBody.MovePosition(newPos);
 
@@ -106,6 +116,13 @@ public class PhantomMovement : MonoBehaviour
         // Idx iterate, set new destination
         currentPositionIdx++;
         currentDestination = phantomPositions[currentPositionIdx]; 
+
+        Vector3 startDir = currentDestination - phantomBody.position;
+        startDir.y = 0f;
+        if (startDir.sqrMagnitude > 0.0001f)
+        {
+            phantomBody.rotation = Quaternion.LookRotation(startDir.normalized, Vector3.up);
+        }
 
         currentTime = captureTime;
     }

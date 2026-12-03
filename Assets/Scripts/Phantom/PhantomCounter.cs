@@ -30,6 +30,6 @@ public class PhantomCounter : MonoBehaviour
             counterText.text = $"{remainingPhantoms}/{maxPhantoms}";
         }
 
-        Debug.Log($"numPhantoms: {numPhantoms}, maxPhantoms: {maxPhantoms}, remainingPhantoms: {remainingPhantoms}");
+        // Debug.Log($"numPhantoms: {numPhantoms}, maxPhantoms: {maxPhantoms}, remainingPhantoms: {remainingPhantoms}");
     }
 }

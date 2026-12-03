@@ -7,7 +7,7 @@ public class PlayerAnimator : MonoBehaviour
     [Header("References")]
     [SerializeField] private Animator animator;
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private GroundChecker playerMovement;
 
     [Header("Animation Settings")]
     [SerializeField] private float movementThreshold = 0.1f;

@@ -483,6 +483,7 @@ GameObject:
   - component: {fileID: 6906010182321281081}
   - component: {fileID: 1034194929764112372}
   - component: {fileID: 2964431693579634040}
+  - component: {fileID: 6759903981762566470}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -551,6 +552,26 @@ MonoBehaviour:
   rb: {fileID: 1034194929764112372}
   moveSpeed: 7
   jumpForce: 6.5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  phantomLayer:
+    serializedVersion: 2
+    m_Bits: 128
+--- !u!114 &6759903981762566470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3920814953808054449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfded00ea4f792e393a310a5ade44b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundChecker
+  moveSpeed: 7
+  jumpForce: 6
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -837,7 +858,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   animator: {fileID: 6563284857235104044}
   rb: {fileID: 1034194929764112372}
-  playerMovement: {fileID: 2964431693579634040}
+  playerMovement: {fileID: 6759903981762566470}
   movementThreshold: 0.1
   animationDampTime: 0.1
   toggleProne: 1

@@ -81,6 +81,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phantom
   phantomSpeed: 7
+  turnSpeed: 10
   captureTime: 0.06
 --- !u!120 &1684772259743847145
 LineRenderer:
@@ -230,6 +231,7 @@ GameObject:
   - component: {fileID: 1275981500441680720}
   - component: {fileID: 1174054789626790137}
   - component: {fileID: 8441449740186079409}
+  - component: {fileID: 2638451274698729293}
   m_Layer: 7
   m_Name: Collider
   m_TagString: Phantom
@@ -344,6 +346,26 @@ CapsuleCollider:
   m_Height: 2.05
   m_Direction: 1
   m_Center: {x: 0, y: -0.025, z: 0}
+--- !u!114 &2638451274698729293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8928828614516140002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfded00ea4f792e393a310a5ade44b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundChecker
+  moveSpeed: 7
+  jumpForce: 6
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  phantomLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1001 &3159116960127197934
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -787,7 +809,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   animator: {fileID: 8844477627575803775}
   rb: {fileID: 7332780456677035891}
-  playerMovement: {fileID: 0}
+  playerMovement: {fileID: 2638451274698729293}
   movementThreshold: 0.1
   animationDampTime: 0.1
   toggleProne: 1

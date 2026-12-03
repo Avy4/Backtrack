@@ -93,8 +93,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1638249462266417247}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.044516016, y: 0.81557447, z: 0.06331142, w: 0.573453}
-  m_LocalPosition: {x: -5.6917267, y: -0.9479092, z: 2.0464287}
+  m_LocalRotation: {x: 0.0016690196, y: 0.9971356, z: 0.07199682, w: -0.023115449}
+  m_LocalPosition: {x: 0.28281873, y: -0.8889404, z: 6.0967255}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -177,7 +177,7 @@ MonoBehaviour:
     SplineCurvature: 0.1
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 109.775764
+    Value: -177.34402
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -187,7 +187,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: -9.273644
+    Value: -8.474816
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -551,11 +551,12 @@ MonoBehaviour:
   rb: {fileID: 1034194929764112372}
   moveSpeed: 7
   jumpForce: 6.5
-  initialPosition: {x: 0, y: 0, z: 0}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  anchorModifier: {x: 0, y: 0.5, z: 0}
+  phantomLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &4583054518211264798
 GameObject:
   m_ObjectHideFlags: 0

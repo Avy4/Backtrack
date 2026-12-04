@@ -47,4 +47,7 @@ public class PhantomManager
     {
         return phantoms.Count < maxPhantoms;
     }
+
+    public int numPhantoms() { return phantoms.Count; }
+    public int numMaxPhantoms() { return maxPhantoms; }
 }

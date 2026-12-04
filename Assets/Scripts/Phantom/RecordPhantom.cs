@@ -147,4 +147,6 @@ public class RecordPhantom : MonoBehaviour
         // Reset the captureInterval so we don't get a quick capture in the next iteration
         currentCaptureInterval = captureInterval;
     }
+
+    public PhantomManager phantomManagerObject() { return phantomManager; }
 }

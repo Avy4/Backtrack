@@ -56,7 +56,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -170,8 +170,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3/3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f3cae373d9534e4dbddcd9dbd95cc63, type: 2}
+  m_sharedMaterial: {fileID: -5217277641300558922, guid: 2f3cae373d9534e4dbddcd9dbd95cc63, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -249,7 +249,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4680213051512831130}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055adb50140416543bc84b7604fc00b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c53c3e0f85f9fb4ca1ea478b34c2f6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhantomCounter
   phanMan: {fileID: 0}

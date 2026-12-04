@@ -5,6 +5,7 @@ public class Death : MonoBehaviour
 {
     public virtual void Die()
     {
-        Debug.Log("Ahhh, I have died.");
+        // If we add  death noises for both player and phantom we can put them here
+        // Debug.Log("Ahhh, I have died.");
     }
 }

@@ -9,6 +9,9 @@ public class PhantomDeath : Death
         base.Die();
 
         // The gameobject that actually triggers the "DeadlyObject" is the child of Phantom called very aptly "Collider"
-        gameObject.SetActive(false);
+        // But this isn't the gameobject that has the actual model which we also need to shut off
+        // I am not proud of this
+        gameObject.transform.parent.GetChild(0).gameObject.SetActive(false);
+        gameObject.transform.parent.GetChild(1).gameObject.SetActive(false);
     }
 }

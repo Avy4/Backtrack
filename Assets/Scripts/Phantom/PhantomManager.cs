@@ -33,8 +33,10 @@ public class PhantomManager
                 {
                     currPhantom.RestartPath();
 
-                    // The Phantom GameObject only has one child which is the "Collider" GameObject that we SetActive(true)
-                    phantom.transform.GetChild(0).gameObject.SetActive(true);     
+                    // The Phantom GameObject only has two children which is the "Collider" GameObject that we SetActive(true)
+                    // And also the the model which we also SetActive(true)
+                    phantom.transform.GetChild(0).gameObject.SetActive(true);
+                    phantom.transform.GetChild(1).gameObject.SetActive(true);        
                 }
             }
         }

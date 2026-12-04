@@ -31,6 +31,11 @@ public class SceneRestart : MonoBehaviour
     // Static so PlayerDeath can call it.
     static public void RestartLevel()
     {
+        if (!PersistentAudio.instance.IsPlaying())
+        {
+            PersistentAudio.instance.PlayRestartClip();
+        }
+        
         Scene currScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(currScene.name);
     }

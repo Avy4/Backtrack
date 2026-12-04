@@ -876,6 +876,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character Parent
       objectReference: {fileID: 0}
+    - target: {fileID: 5726075624191517845, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
+      propertyPath: maxPhantoms
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6068989915203493700, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5

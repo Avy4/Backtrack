@@ -129,7 +129,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Button
   matchedObject: {fileID: 0}
-  audioClip: {fileID: 0}
+  audioSource: {fileID: 7619471738639617771}
+  buttonClickAudioClip: {fileID: 8300000, guid: d973021f5c1f7484fbf4909294b28f81, type: 3}
   objectBeginsActive: 0
 --- !u!82 &7619471738639617771
 AudioSource:

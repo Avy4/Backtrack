@@ -93,7 +93,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1638249462266417247}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0016690196, y: 0.9971356, z: 0.07199682, w: -0.023115449}
+  m_LocalRotation: {x: 0.013114651, y: 0.9783679, z: 0.06553839, w: -0.19577764}
   m_LocalPosition: {x: 0.28281873, y: -0.8889404, z: 6.0967255}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -570,8 +570,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acfded00ea4f792e393a310a5ade44b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundChecker
-  moveSpeed: 7
-  jumpForce: 6
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -859,9 +857,7 @@ MonoBehaviour:
   animator: {fileID: 6563284857235104044}
   rb: {fileID: 1034194929764112372}
   playerMovement: {fileID: 6759903981762566470}
-  movementThreshold: 0.1
   animationDampTime: 0.1
-  toggleProne: 1
 --- !u!4 &1005802559451904854 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 90decee82b9659d7f8c9c3b028687085, type: 3}
@@ -952,6 +948,18 @@ PrefabInstance:
       propertyPath: playerDeath
       value: 
       objectReference: {fileID: 1081349144520711536}
+    - target: {fileID: 6706937443970309102, guid: 1151acd758b4d5746898e6e123c697f9, type: 3}
+      propertyPath: rewindAudioClips.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6706937443970309102, guid: 1151acd758b4d5746898e6e123c697f9, type: 3}
+      propertyPath: 'rewindAudioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 78a0aa1c8954e8948974c7e3d2a8b6fe, type: 3}
+    - target: {fileID: 6706937443970309102, guid: 1151acd758b4d5746898e6e123c697f9, type: 3}
+      propertyPath: 'rewindAudioClips.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 83f41c588ec6f45489a90642307c865f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

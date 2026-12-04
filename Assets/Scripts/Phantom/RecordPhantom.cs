@@ -12,7 +12,7 @@ public class RecordPhantom : MonoBehaviour
     [SerializeField] int maxPhantoms = 1;
     
     // Plays at the point the phantom was recorded
-    [SerializeField] AudioClip rewindAudioClip;
+    [SerializeField] AudioClip[] rewindAudioClips;
 
     #region Capture Variables
     // Put in place to make sure that a clone isn't made accidentally on stage start
@@ -104,9 +104,13 @@ public class RecordPhantom : MonoBehaviour
             Vector3[] tempArray = new Vector3[lineRenderer.positionCount];
             lineRenderer.GetPositions(tempArray);
 
-            if (rewindAudioClip != null)
-            {
-                AudioSource.PlayClipAtPoint(rewindAudioClip ,tempArray[lineRenderer.positionCount - 1]);
+            if (rewindAudioClips != null)
+            {   
+                // Bubble sound
+                AudioSource.PlayClipAtPoint(rewindAudioClips[0], tempArray[lineRenderer.positionCount - 1], 1);
+
+                // Clock ticking back sound
+                AudioSource.PlayClipAtPoint(rewindAudioClips[1], tempArray[lineRenderer.positionCount - 1], 1);
             }
 
             newPhantomLineRender.positionCount = lineRenderer.positionCount;

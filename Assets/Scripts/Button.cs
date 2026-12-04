@@ -61,7 +61,13 @@ public class Button : MonoBehaviour
             pressingObjects.Add(other);
             SetVals(!objectBeginsActive);
             StartCoroutine("ButtonAnimate");
-            PlayClip();
+
+            // The gameobject that entered is the only one
+            // Wouldn't make sense to hear the click if the button is already pressed down
+            if (pressingObjects.Count == 1)
+            {
+                PlayClip();
+            }
         }
     }
 

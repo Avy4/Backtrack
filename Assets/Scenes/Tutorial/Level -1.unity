@@ -727,25 +727,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7805937392936131663, guid: 1667db09fc34af84fbb41a35f544447e, type: 3}
   m_PrefabInstance: {fileID: 1221817260}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &713641554 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3920814953808054449, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
-  m_PrefabInstance: {fileID: 905052613}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &713641556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 713641554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c53c3e0f85f9fb4ca1ea478b34c2f6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PhantomCounter
-  phanMan: {fileID: 0}
-  counterText: {fileID: 0}
 --- !u!1 &796219467
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,10 +923,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3920814953808054449, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 713641556}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dae26ae79185ddc4c909305d2046c843, type: 3}
 --- !u!1 &979327710
 GameObject:
